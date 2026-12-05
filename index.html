@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的演示页面</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        /* 导航栏 */
+        nav {
+            background: linear-gradient(90deg, #4b6cb7, #182848);
+            color: #fff;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,.2);
+        }
+        nav .logo { font-size: 20px; font-weight: bold; }
+        nav ul { list-style: none; display: flex; gap: 25px; }
+        nav a { color: #fff; text-decoration: none; transition: opacity .3s; }
+        nav a:hover { opacity: .7; }
+
+        /* Hero 区域 */
+        .hero {
+            text-align: center;
+            padding: 90px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+        }
+        .hero h1 { font-size: 42px; margin-bottom: 15px; }
+        .hero p { font-size: 18px; opacity: .9; margin-bottom: 30px; }
+
+        /* 按钮 */
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background: #ff9800;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0,0,0,.25);
+        }
+
+        /* 卡片区域 */
+        .cards {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,.08);
+            transition: transform .3s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card h3 { color: #4b6cb7; margin-bottom: 12px; }
+        .card p { line-height: 1.7; color: #666; }
+
+        /* 底部 */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #182848;
+            color: #aaa;
+            margin-top: 40px;
+        }
+
+        /* 弹出提示 */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 8px;
+            opacity: 0;
+            transition: opacity .4s;
+            pointer-events: none;
+        }
+        #toast.show { opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="logo">✨ 演示站点</div>
+        <ul>
+            <li><a href="#home">首页</a></li>
+            <li><a href="#features">功能</a></li>
+            <li><a href="#about">关于</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero 横幅 -->
+    <div class="hero" id="home">
+        <h1>欢迎使用我的演示页面</h1>
+        <p>这是一个使用纯 HTML + CSS + JavaScript 构建的示例</p>
+        <button class="btn" onclick="showToast('你好！欢迎来到演示页面 🎉')">点击我试试</button>
+    </div>
+
+    <!-- 卡片区域 -->
+    <div class="cards" id="features">
+        <div class="card">
+            <h3>📱 响应式设计</h3>
+            <p>使用 Grid 布局，卡片会根据屏幕宽度自动排列，适配手机、平板和电脑。</p>
+        </div>
+        <div class="card">
+            <h3>🎨 渐变与动画</h3>
+            <p>导航栏和 Hero 区域使用渐变背景，按钮和卡片带有悬停动画效果。</p>
+        </div>
+        <div class="card">
+            <h3>⚡ 交互效果</h3>
+            <p>点击按钮会弹出提示信息，展示了简单的 JavaScript 交互实现。</p>
+        </div>
+    </div>
+
+    <!-- 提示框 -->
+    <div id="toast"></div>
+
+    <script>
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+    </script>
+</body>
+</html>
